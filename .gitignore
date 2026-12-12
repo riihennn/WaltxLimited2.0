@@ -1,0 +1,14 @@
+# OS & Editor
+.DS_Store
+.vscode/
+__pycache__/
+*.pyc
+
+# Next.js build & dependencies inside trionn-nextjs
+trionn-nextjs/node_modules/
+trionn-nextjs/.next/
+trionn-nextjs/out/
+trionn-nextjs/build/
+trionn-nextjs/.env*
+trionn-nextjs/*.tsbuildinfo
+trionn-nextjs/next-env.d.ts

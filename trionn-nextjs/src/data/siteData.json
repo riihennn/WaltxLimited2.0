@@ -1,0 +1,728 @@
+{
+  "projects": [
+    {
+      "visibleInHome": true,
+      "pos": "left",
+      "size": "large",
+      "title": "Yacht Guide UAE",
+      "subTitle": "Yacht charters, boat experiences and marine leisure discovery.",
+      "year": "UAE",
+      "image": "/images/projects/myworker/myworker.jpg",
+      "mobileImage": "/images/projects/myworker/myworker_m.jpg",
+      "category": [
+        "Marine Leisure",
+        "Yacht Charters",
+        "UAE Discovery"
+      ],
+      "slug": "yacht-guide-uae",
+      "tabs": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "content": "Yacht Guide UAE is a WaltX Limited platform focused on: Yacht charters, boat experiences and marine leisure discovery."
+        },
+        {
+          "id": "purpose",
+          "label": "Focus",
+          "content": "Part of WaltX Limited's AI-native discovery and booking ecosystem for UAE leisure, helping people discover and connect with experiences across the UAE."
+        },
+        {
+          "id": "details",
+          "label": "Platform",
+          "content": "<ul><li>Operated by WaltX Limited (Masdar City, Abu Dhabi, UAE)</li><li>Official platform URL: https://yachtguideuae.com/</li><li>Detailed metrics and feature breakdowns reserved for review.</li></ul>"
+        }
+      ],
+      "buttonText": "Visit Yacht Guide UAE",
+      "buttonUrl": "https://yachtguideuae.com/",
+      "content": [
+        {
+          "image": "/images/projects/myworker/myworker-1.webp",
+          "layout": "single"
+        },
+        {
+          "image": "/images/projects/myworker/myworker-2.webp",
+          "layout": "single"
+        },
+        {
+          "image": "/images/projects/myworker/myworker-3.webp",
+          "layout": "single"
+        },
+        {
+          "image": "/images/projects/myworker/myworker-4_1.webp",
+          "layout": "grid"
+        },
+        {
+          "image": "/images/projects/myworker/myworker-4_2.webp",
+          "layout": "grid"
+        },
+        {
+          "image": "/images/projects/myworker/myworker-5.webp",
+          "layout": "single"
+        }
+      ]
+    },
+    {
+      "visibleInHome": true,
+      "pos": "right",
+      "size": "medium",
+      "title": "Dubai Brunches",
+      "subTitle": "Discover brunch venues and dining experiences in Dubai.",
+      "year": "Dubai",
+      "image": "/images/projects/pulse-studio/pulse-studio.jpg",
+      "mobileImage": "/images/projects/pulse-studio/pulse-studio_m.jpg",
+      "category": [
+        "Dining Experiences",
+        "Brunch Venues",
+        "Dubai Discovery"
+      ],
+      "slug": "dubai-brunches",
+      "tabs": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "content": "Dubai Brunches is a WaltX Limited platform focused on: Discover brunch venues and dining experiences in Dubai."
+        },
+        {
+          "id": "purpose",
+          "label": "Focus",
+          "content": "Part of WaltX Limited's AI-native discovery and booking ecosystem for UAE leisure, helping people discover and connect with experiences across the UAE."
+        },
+        {
+          "id": "details",
+          "label": "Platform",
+          "content": "<ul><li>Operated by WaltX Limited (Masdar City, Abu Dhabi, UAE)</li><li>Official platform URL: https://dubaibrunches.com/</li><li>Detailed metrics and feature breakdowns reserved for review.</li></ul>"
+        }
+      ],
+      "buttonText": "Visit Dubai Brunches",
+      "buttonUrl": "https://dubaibrunches.com/",
+      "content": [
+        {
+          "image": "/images/projects/pulse-studio/pulse-studio-1.webp",
+          "layout": "single"
+        },
+        {
+          "image": "/images/projects/pulse-studio/pulse-studio-2.webp",
+          "layout": "single"
+        },
+        {
+          "image": "/images/projects/pulse-studio/pulse-studio-3_1.webp",
+          "layout": "grid"
+        },
+        {
+          "image": "/images/projects/pulse-studio/pulse-studio-3_2.webp",
+          "layout": "grid"
+        },
+        {
+          "image": "/images/projects/pulse-studio/pulse-studio-4.webp",
+          "layout": "single"
+        }
+      ]
+    },
+    {
+      "visibleInHome": true,
+      "pos": "left",
+      "size": "large",
+      "title": "Rave Dubai",
+      "subTitle": "Electronic music events, nightlife and event discovery.",
+      "year": "Dubai",
+      "image": "/images/projects/loftloom/loftloom.jpg",
+      "mobileImage": "/images/projects/loftloom/loftloom_m.jpg",
+      "category": [
+        "Electronic Music",
+        "Event Discovery",
+        "Nightlife"
+      ],
+      "slug": "rave-dubai",
+      "tabs": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "content": "Rave Dubai is a WaltX Limited platform focused on: Electronic music events, nightlife and event discovery."
+        },
+        {
+          "id": "purpose",
+          "label": "Focus",
+          "content": "Part of WaltX Limited's AI-native discovery and booking ecosystem for UAE leisure, helping people discover and connect with experiences across the UAE."
+        },
+        {
+          "id": "details",
+          "label": "Platform",
+          "content": "<ul><li>Operated by WaltX Limited (Masdar City, Abu Dhabi, UAE)</li><li>Official platform URL: https://ravedubai.com/</li><li>Detailed metrics and feature breakdowns reserved for review.</li></ul>"
+        }
+      ],
+      "buttonText": "Visit Rave Dubai",
+      "buttonUrl": "https://ravedubai.com/",
+      "content": [
+        {
+          "image": "/images/projects/loftloom/loftloom-1.webp",
+          "layout": "single"
+        },
+        {
+          "image": "/images/projects/loftloom/loftloom-2_1.webp",
+          "layout": "grid"
+        },
+        {
+          "image": "/images/projects/loftloom/loftloom-2_2.webp",
+          "layout": "grid"
+        },
+        {
+          "image": "/images/projects/loftloom/loftloom-3.webp",
+          "layout": "single"
+        },
+        {
+          "image": "/images/projects/loftloom/loftloom-4.webp",
+          "layout": "single"
+        }
+      ]
+    },
+    {
+      "visibleInHome": false,
+      "pos": "center",
+      "size": "small",
+      "title": "Habibi Guide",
+      "subTitle": "UAE travel guides, lifestyle discovery and events.",
+      "year": "UAE",
+      "image": "/images/projects/dfz/dfz.jpg",
+      "category": [
+        "UAE Travel Guides",
+        "Lifestyle Discovery",
+        "Events"
+      ],
+      "slug": "habibi-guide",
+      "tabs": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "content": "Habibi Guide is a WaltX Limited platform focused on: UAE travel guides, lifestyle discovery and events."
+        },
+        {
+          "id": "purpose",
+          "label": "Focus",
+          "content": "Part of WaltX Limited's AI-native discovery and booking ecosystem for UAE leisure, helping people discover and connect with experiences across the UAE."
+        },
+        {
+          "id": "details",
+          "label": "Platform",
+          "content": "<ul><li>Operated by WaltX Limited (Masdar City, Abu Dhabi, UAE)</li><li>Official platform URL: https://habibiguide.com/</li><li>Detailed metrics and feature breakdowns reserved for review.</li></ul>"
+        }
+      ],
+      "buttonText": "Visit Habibi Guide",
+      "buttonUrl": "https://habibiguide.com/",
+      "content": [
+        {
+          "image": "/images/projects/dfz/dfz-1.webp",
+          "layout": "single"
+        },
+        {
+          "image": "/images/projects/dfz/dfz-2.webp",
+          "layout": "single"
+        },
+        {
+          "image": "/images/projects/dfz/dfz-3.webp",
+          "layout": "single"
+        },
+        {
+          "image": "/images/projects/dfz/dfz-4.webp",
+          "layout": "single"
+        }
+      ]
+    },
+    {
+      "visibleInHome": false,
+      "pos": "right",
+      "size": "large",
+      "title": "Abu Dhabi Nightlife",
+      "subTitle": "Discover nightlife venues and experiences in Abu Dhabi.",
+      "year": "Abu Dhabi",
+      "image": "/images/projects/domus/domus.jpg",
+      "category": [
+        "Nightlife Venues",
+        "Experiences",
+        "Abu Dhabi"
+      ],
+      "slug": "abu-dhabi-nightlife",
+      "tabs": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "content": "Abu Dhabi Nightlife is a WaltX Limited platform focused on: Discover nightlife venues and experiences in Abu Dhabi."
+        },
+        {
+          "id": "purpose",
+          "label": "Focus",
+          "content": "Part of WaltX Limited's AI-native discovery and booking ecosystem for UAE leisure, helping people discover and connect with experiences across the UAE."
+        },
+        {
+          "id": "details",
+          "label": "Platform",
+          "content": "<ul><li>Operated by WaltX Limited (Masdar City, Abu Dhabi, UAE)</li><li>Official platform URL: https://raveabudhabi.com/</li><li>Detailed metrics and feature breakdowns reserved for review.</li></ul>"
+        }
+      ],
+      "buttonText": "Visit Abu Dhabi Nightlife",
+      "buttonUrl": "https://raveabudhabi.com/",
+      "content": [
+        {
+          "image": "/images/projects/domus/domus-1.webp",
+          "layout": "single"
+        },
+        {
+          "image": "/images/projects/domus/domus-2.webp",
+          "layout": "single"
+        },
+        {
+          "image": "/images/projects/domus/domus-3.webp",
+          "layout": "single"
+        },
+        {
+          "image": "/images/projects/domus/domus-4.webp",
+          "layout": "single"
+        }
+      ]
+    },
+    {
+      "visibleInHome": false,
+      "pos": "left",
+      "size": "medium",
+      "title": "Dubai VIP Booking",
+      "subTitle": "VIP tables, guestlists and premium nightlife bookings.",
+      "year": "Dubai",
+      "image": "/images/projects/revnet/revnet.jpg",
+      "category": [
+        "VIP Tables",
+        "Guestlists",
+        "Nightlife Bookings"
+      ],
+      "slug": "dubai-vip-booking",
+      "tabs": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "content": "Dubai VIP Booking is a WaltX Limited platform focused on: VIP tables, guestlists and premium nightlife bookings."
+        },
+        {
+          "id": "purpose",
+          "label": "Focus",
+          "content": "Part of WaltX Limited's AI-native discovery and booking ecosystem for UAE leisure, helping people discover and connect with experiences across the UAE."
+        },
+        {
+          "id": "details",
+          "label": "Platform",
+          "content": "<ul><li>Operated by WaltX Limited (Masdar City, Abu Dhabi, UAE)</li><li>Official platform URL: https://dubaivipbooking.com/</li><li>Detailed metrics and feature breakdowns reserved for review.</li></ul>"
+        }
+      ],
+      "buttonText": "Visit Dubai VIP Booking",
+      "buttonUrl": "https://dubaivipbooking.com/",
+      "content": [
+        {
+          "image": "/images/projects/revnet/revnet-1.webp",
+          "layout": "single"
+        },
+        {
+          "image": "/images/projects/revnet/revnet-2.webp",
+          "layout": "single"
+        },
+        {
+          "image": "/images/projects/revnet/revnet-3.webp",
+          "layout": "single"
+        },
+        {
+          "image": "/images/projects/revnet/revnet-4.webp",
+          "layout": "single"
+        }
+      ]
+    }
+  ],
+  "ServicesListData": [
+    {
+      "title": "AI-Native Discovery",
+      "description": "Intelligent discovery systems engineered to help users find curated UAE leisure venues, events, and marine experiences effortlessly.",
+      "subText": "Built across all <br/>WaltX platforms.",
+      "imgUrl": "/images/service-AI.webp",
+      "mobileImgUrl": "/images/service-AI_m.webp",
+      "capabilities": [
+        {
+          "capabilitiesItem": "AI-native experience discovery"
+        },
+        {
+          "capabilitiesItem": "Structured venue & event directories"
+        },
+        {
+          "capabilitiesItem": "Category-focused search flows"
+        },
+        {
+          "capabilitiesItem": "Curated UAE leisure guides"
+        },
+        {
+          "capabilitiesItem": "Automated data workflows"
+        },
+        {
+          "capabilitiesItem": "Multi-platform discovery architecture"
+        }
+      ]
+    },
+    {
+      "title": "Leisure Booking Platforms",
+      "description": "Purpose-built booking journeys connecting guests directly with yacht charters, dining venues, VIP tables, and nightlife events.",
+      "subText": "Designed for clear <br/>UAE leisure booking.",
+      "imgUrl": "/images/service-website-mobile-design.webp",
+      "mobileImgUrl": "/images/service-website-mobile-design_m.webp",
+      "capabilities": [
+        {
+          "capabilitiesItem": "Yacht charter discovery flows"
+        },
+        {
+          "capabilitiesItem": "Dining & brunch venue listings"
+        },
+        {
+          "capabilitiesItem": "Nightlife & event access"
+        },
+        {
+          "capabilitiesItem": "VIP table & guestlist enquiries"
+        },
+        {
+          "capabilitiesItem": "Mobile-first user journeys"
+        },
+        {
+          "capabilitiesItem": "Direct partner routing"
+        }
+      ]
+    },
+    {
+      "title": "Vertical Product Strategy",
+      "description": "Each WaltX platform focuses on a distinct UAE leisure vertical, combining domain clarity with dependable web portal architecture.",
+      "subText": "Owned and operated <br/>in-house by WaltX.",
+      "imgUrl": "/images/service-product-design.webp",
+      "mobileImgUrl": "/images/service-product-design_m.webp",
+      "capabilities": [
+        {
+          "capabilitiesItem": "Focused consumer verticals"
+        },
+        {
+          "capabilitiesItem": "UAE regional product positioning"
+        },
+        {
+          "capabilitiesItem": "Structured UX architecture"
+        },
+        {
+          "capabilitiesItem": "Multi-brand design consistency"
+        },
+        {
+          "capabilitiesItem": "Editorial & lifestyle discovery"
+        },
+        {
+          "capabilitiesItem": "Continuous product iteration"
+        }
+      ]
+    },
+    {
+      "title": "Web Portal Engineering",
+      "description": "High-performance web applications and digital portals operated under WaltX Limited's Masdar City technology licence.",
+      "subText": "Engineered for reliability <br/>and regional reach.",
+      "imgUrl": "/images/service-web-development.webp",
+      "mobileImgUrl": "/images/service-web-development_m.webp",
+      "capabilities": [
+        {
+          "capabilitiesItem": "Modern frontend & backend systems"
+        },
+        {
+          "capabilitiesItem": "Responsive web portals"
+        },
+        {
+          "capabilitiesItem": "Structured content pipelines"
+        },
+        {
+          "capabilitiesItem": "Performance-first interfaces"
+        },
+        {
+          "capabilitiesItem": "Interactive web experiences"
+        },
+        {
+          "capabilitiesItem": "Cloud-hosted platform infrastructure"
+        }
+      ]
+    },
+    {
+      "title": "E-Commerce & Digital Access",
+      "description": "Digital booking, ticketing, and inquiry infrastructure supporting seamless consumer access to UAE hospitality and marine leisure.",
+      "subText": "Aligned with Masdar City <br/>digital commerce.",
+      "imgUrl": "/images/service-wordpress-development.webp",
+      "mobileImgUrl": "/images/service-wordpress-development_m.webp",
+      "capabilities": [
+        {
+          "capabilitiesItem": "Online inquiry & booking flows"
+        },
+        {
+          "capabilitiesItem": "Event & guestlist discovery"
+        },
+        {
+          "capabilitiesItem": "Hospitality partner listings"
+        },
+        {
+          "capabilitiesItem": "Structured venue metadata"
+        },
+        {
+          "capabilitiesItem": "API & notification integrations"
+        },
+        {
+          "capabilitiesItem": "Reliable operational workflows"
+        }
+      ]
+    },
+    {
+      "title": "Digital Brand & Media",
+      "description": "Clear brand identities and digital communication tailored for Dubai and Abu Dhabi audiences across web and lifestyle media.",
+      "subText": "Built to unify WaltX <br/>consumer platforms.",
+      "imgUrl": "/images/service-branding.webp",
+      "mobileImgUrl": "/images/service-branding_m.webp",
+      "capabilities": [
+        {
+          "capabilitiesItem": "Consumer platform branding"
+        },
+        {
+          "capabilitiesItem": "Visual identity systems"
+        },
+        {
+          "capabilitiesItem": "Advertising & communication"
+        },
+        {
+          "capabilitiesItem": "Editorial lifestyle presentation"
+        },
+        {
+          "capabilitiesItem": "Regional digital storytelling"
+        },
+        {
+          "capabilitiesItem": "Consistent brand standards"
+        }
+      ]
+    }
+  ],
+  "TestimonialsData": [
+    {
+      "companyName": "Yacht Guide UAE",
+      "quoteMessage": "Yacht charters, boat experiences and marine leisure discovery across the United Arab Emirates. Built and operated by WaltX Limited.",
+      "clientImage": "/images/malte.webp",
+      "clientName": "Marine Leisure Platform",
+      "clientDeg": "https://yachtguideuae.com/ · Review Pending"
+    },
+    {
+      "companyName": "Dubai Brunches",
+      "quoteMessage": "Discover brunch venues and dining experiences in Dubai through structured, AI-native leisure discovery. Built and operated by WaltX Limited.",
+      "clientImage": "/images/stephen.webp",
+      "clientName": "Dining Discovery Platform",
+      "clientDeg": "https://dubaibrunches.com/ · Review Pending"
+    },
+    {
+      "companyName": "Rave Dubai",
+      "quoteMessage": "Electronic music events, nightlife and event discovery tailored for audiences across Dubai. Built and operated by WaltX Limited.",
+      "clientImage": "/images/doug.webp",
+      "clientName": "Events & Nightlife Platform",
+      "clientDeg": "https://ravedubai.com/ · Review Pending"
+    },
+    {
+      "companyName": "Habibi Guide",
+      "quoteMessage": "UAE travel guides, lifestyle discovery and events curated for residents and visitors. Built and operated by WaltX Limited.",
+      "clientImage": "/images/jean.webp",
+      "clientName": "Lifestyle & Travel Guide",
+      "clientDeg": "https://habibiguide.com/ · Review Pending"
+    },
+    {
+      "companyName": "Abu Dhabi Nightlife",
+      "quoteMessage": "Discover nightlife venues and experiences in Abu Dhabi. Verified partner and user testimonials are pending addition for Phase 2.",
+      "clientImage": "/images/zoltan.webp",
+      "clientName": "Abu Dhabi Nightlife Guide",
+      "clientDeg": "https://raveabudhabi.com/ · Review Pending"
+    }
+  ],
+  "HowWorkData": [
+    {
+      "id": 1,
+      "title": "Discovery",
+      "content": "WaltX Limited builds and operates AI-native platforms tailored to how residents and visitors explore UAE leisure experiences."
+    },
+    {
+      "id": 2,
+      "title": "Platform Build",
+      "content": "We engineer dedicated digital products spanning yacht charters, brunch dining, nightlife, and UAE travel with clarity and speed."
+    },
+    {
+      "id": 3,
+      "title": "Operate & Scale",
+      "content": "As a product-focused technology company based in Masdar City, Abu Dhabi, we continuously evolve every platform across our ecosystem."
+    }
+  ],
+  "WeNotData": [
+    {
+      "id": 0,
+      "content": "We do not build generic directories, <br/>unverified listings, or cluttered <br/>experiences."
+    },
+    {
+      "id": 1,
+      "content": "We focus strictly on purposeful digital <br/>platforms tailored for UAE leisure <br/>discovery and booking."
+    },
+    {
+      "id": 2,
+      "content": "WaltX Limited builds and operates enduring consumer technology products from Masdar City, Abu Dhabi."
+    }
+  ],
+  "faqData": [
+    {
+      "title": "AI-Native Discovery",
+      "content": [
+        {
+          "heading": "Capabilities",
+          "items": [
+            "Discovery architecture",
+            "Structured leisure directories",
+            "Category navigation"
+          ]
+        },
+        {
+          "heading": "Verticals",
+          "items": [
+            "Marine & Yacht Charters",
+            "Dining & Brunches",
+            "Nightlife & Events",
+            "Travel & Lifestyle"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Frontend & Interactive Web",
+      "content": [
+        {
+          "heading": "Core Web",
+          "items": [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "Tailwind CSS"
+          ]
+        },
+        {
+          "heading": "Motion & Visuals",
+          "items": [
+            "GSAP",
+            "ScrollTrigger",
+            "Three.js / WebGL"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Platform Infrastructure",
+      "content": [
+        {
+          "heading": "Web Portals",
+          "items": [
+            "Multi-platform web architecture",
+            "Responsive mobile experiences",
+            "Structured metadata & SEO"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Operations & Compliance",
+      "content": [
+        {
+          "heading": "Entity Details",
+          "items": [
+            "WaltX Limited",
+            "Masdar City Free Zone, Abu Dhabi, UAE",
+            "Licence No. MC 14979"
+          ]
+        }
+      ]
+    }
+  ],
+  "menu": [
+    {
+      "title": "Work",
+      "url": "/work"
+    },
+    {
+      "title": "Services",
+      "url": "/services"
+    },
+    {
+      "title": "About",
+      "url": "/about"
+    },
+    {
+      "title": "Contact",
+      "url": "/contact"
+    }
+  ],
+  "social": [
+    {
+      "title": "Yacht Guide UAE",
+      "url": "https://yachtguideuae.com/"
+    },
+    {
+      "title": "Dubai Brunches",
+      "url": "https://dubaibrunches.com/"
+    },
+    {
+      "title": "Rave Dubai",
+      "url": "https://ravedubai.com/"
+    },
+    {
+      "title": "Habibi Guide",
+      "url": "https://habibiguide.com/"
+    }
+  ],
+  "enquiry": [
+    {
+      "label": "E.",
+      "title": "operations@waltx.ae",
+      "url": "mailto:operations@waltx.ae"
+    },
+    {
+      "label": "W.",
+      "title": "waltx.ae",
+      "url": "https://waltx.ae/"
+    }
+  ],
+  "budgetOptions": [
+    "Yacht Guide UAE",
+    "Dubai Brunches",
+    "Rave Dubai",
+    "Habibi Guide",
+    "Abu Dhabi Nightlife",
+    "Dubai VIP Booking",
+    "Corporate / General"
+  ],
+  "serviceOptions": [
+    "Platform Partnership",
+    "Yacht & Marine Leisure",
+    "Dining & Brunches",
+    "Nightlife & Events",
+    "UAE Travel & Lifestyle",
+    "VIP Tables & Guestlists",
+    "General Enquiry"
+  ],
+  "partnersLogo": [
+    {
+      "logo": "/images/partner1.svg",
+      "widthClass": "w-[5.5rem]"
+    },
+    {
+      "logo": "/images/partner2.svg",
+      "widthClass": "w-[6.75rem]"
+    },
+    {
+      "logo": "/images/partner3.svg",
+      "widthClass": "w-[6.5rem]"
+    },
+    {
+      "logo": "/images/partner4.svg",
+      "widthClass": "w-[6.75rem]"
+    },
+    {
+      "logo": "/images/partner5.svg",
+      "widthClass": "w-[5.625rem]"
+    }
+  ],
+  "bookACallUrl": "mailto:operations@waltx.ae"
+}

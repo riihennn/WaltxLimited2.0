@@ -1,0 +1,36 @@
+.galleryItem {
+  width: var(--gallery-w);
+  will-change: transform, opacity;
+  opacity: 1;
+  border-radius: 8px;
+  margin: 0;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  overflow: visible;
+  transform: translateZ(0);
+}
+
+.cardInner {
+  cursor: pointer;
+  transform-origin: 50%;
+  will-change: transform, opacity;
+  border-radius: 8px;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.galleryItem img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform: scale(1.04);
+}
+
+@media (max-width: 768px) {
+  .galleryItem {
+    width: var(--gallery-w-mobile);
+  }
+}
