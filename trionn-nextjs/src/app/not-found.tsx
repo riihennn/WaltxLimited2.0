@@ -1370,19 +1370,19 @@ export default function NotFound() {
         <div id="err-404-hold" className="pointer-events-auto hidden md:block">
           <BlurTextReveal
             as="span"
-            html='hold to&nbsp;<img src="/images/blast-icon.svg" alt="blast" class="w-6 h-8 mx-0.5 inline-block middle"/>&nbsp;blast'
+            html="hold to blast"
             animationType="words"
             stagger={0.05}
-            className="title blast-icon"
+            className="title blast-icon text-light-font/50"
             start="top bottom"
             delay={1.2}
           />
           <BlurTextReveal
             as="span"
-            text="Dare ⚡ to touch the lines."
+            text="Dare to touch the lines."
             animationType="words"
             stagger={0.05}
-            className="title block -mt-1.5"
+            className="title block text-light-font/50"
             start="top bottom"
             delay={1.2}
           />

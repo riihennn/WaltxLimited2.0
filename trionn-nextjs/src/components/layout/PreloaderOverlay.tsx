@@ -479,6 +479,7 @@ export function PreloaderOverlay() {
       box.style.top = `${y}px`;
       box.style.width = `${w}px`;
       box.style.height = `${h}px`;
+      box.style.borderRadius = `${Math.round(14 + 14 * Math.sin(p * Math.PI))}px`;
 
       if (corners[0]) {
         corners[0].style.left = `${x - 12.5 + 6.5}px`;
@@ -520,6 +521,7 @@ export function PreloaderOverlay() {
         box.style.top = "0";
         box.style.width = "100vw";
         box.style.height = "100dvh";
+        box.style.borderRadius = "0px";
         onDone();
       }
     };
@@ -866,7 +868,7 @@ export function PreloaderOverlay() {
               strokeDasharray="1"
               strokeDashoffset="1"
               pathLength={1}
-              rx="2"
+              rx="14"
             />
           </svg>
           <div ref={cornerTLRef} className="pl-logo-corner-plus tl">

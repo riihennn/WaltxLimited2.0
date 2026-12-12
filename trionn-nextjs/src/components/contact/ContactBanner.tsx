@@ -1,14 +1,14 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import BlurTextReveal from "@/components/common/BlurTextReveal";
+import DitherVeil from "@/components/common/DitherVeil";
 import FadeInOnScroll from "@/components/common/FadeInOnScroll";
 import ScrollDownIndicator from "@/components/common/ScrollDownIndicator";
 import { useTransitionReady } from "@/lib/transitionEvents";
-import { useSiteSound } from "@/context/SiteSoundContext";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -19,69 +19,17 @@ export function ContactBanner() {
   const stripesRef = useRef<(HTMLDivElement | null)[]>([]);
   const ready = useTransitionReady();
   const revealedRef = useRef(false);
-  const { soundEnabled } = useSiteSound();
-  const soundRef = useRef(soundEnabled);
-
-  useEffect(() => {
-    soundRef.current = soundEnabled;
-  }, [soundEnabled]);
-
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const inViewRef = useRef(false);
-  const progressRef = useRef(0);
-
-  const syncAudio = () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    const vol = Math.max(0, Math.min(1, (0.6 - progressRef.current) / 0.6));
-    if (soundRef.current && inViewRef.current && vol > 0) {
-      audio.volume = vol;
-      if (audio.paused) audio.play().catch(() => {});
-    } else if (!audio.paused) {
-      audio.pause();
-    }
-  };
-
-  useEffect(() => {
-    const audio = new Audio("/audio/hanging-lion.mp3");
-    audio.loop = true;
-    audio.preload = "auto";
-    audioRef.current = audio;
-    return () => {
-      audio.pause();
-      audioRef.current = null;
-    };
-  }, []);
-
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        inViewRef.current = entry.isIntersecting;
-        syncAudio();
-      },
-      { threshold: 0.2 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    syncAudio();
-  }, [soundEnabled]);
 
   useGSAP(
     () => {
       if (!ready) {
         if (!revealedRef.current) {
-          gsap.set(videoWrapRef.current, { y: "-10rem", opacity: 0 });
+          gsap.set(videoWrapRef.current, { opacity: 0 });
         }
         return;
       }
       revealedRef.current = true;
       gsap.to(videoWrapRef.current, {
-        y: 0,
         opacity: 1,
         duration: 0.6,
         ease: "power1.out",
@@ -122,10 +70,6 @@ export function ContactBanner() {
           pin: true,
           scrub: 0.6,
           pinSpacing: true,
-          onUpdate: (self) => {
-            progressRef.current = self.progress;
-            syncAudio();
-          },
         },
         defaults: { ease: "none" },
       });
@@ -155,32 +99,39 @@ export function ContactBanner() {
     <section
       ref={sectionRef}
       id="contact-banner-section"
-      className="pb-20 lg:pb-37.5 relative bg-[#D2D2D2] text-dark-font min-h-dvh h-dvh flex overflow-visible"
+      className="pb-20 lg:pb-37.5 relative text-light-font min-h-dvh h-dvh flex overflow-visible"
+      style={{ backgroundColor: "#09090d" }}
     >
       <div className="tr__container flex flex-col items-center text-center">
-        <div ref={videoWrapRef} className="w-full flex justify-center bg-[#D2D2D2]">
-          <div className="video-block mix-blend-darken -translate-y-10" ref={videoInnerRef}>
-            <video
-              src="/video/hanging-lion.mp4"
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="metadata"
-              className="max-h-[77dvh] w-full hidden lg:block opacity-90"
-            />
-            <video
-              src="/video/hanging-lion-mobile.mp4"
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="metadata"
-              className="max-h-[90dvh] w-full block lg:hidden -translate-y-16 opacity-90"
+        <div
+          ref={videoWrapRef}
+          className="w-full flex justify-center"
+          style={{ backgroundColor: "#09090d" }}
+        >
+          <div
+            className="video-block relative w-full mt-14"
+            style={{ maxWidth: "680px", height: "54dvh" }}
+            ref={videoInnerRef}
+          >
+            <DitherVeil
+              src="/images/dither-veil-head.jpg"
+              fit="contain"
+              pattern="floyd"
+              pixelSize={2}
+              levels={2}
+              palette="duotone"
+              inkColor="#09090d"
+              paperColor="#f4f1ea"
+              contrast={1.15}
+              brightness={0}
+              revealRadius={180}
+              softness={0.6}
+              linger={1}
+              clickBurst={true}
             />
           </div>
         </div>
-        <div className="flex flex-col gap-6 items-center text-center absolute top-[56dvh] lg:top-[60dvh] xl:top-[62dvh] left-0 w-full">
+        <div className="flex flex-col gap-6 items-center text-center absolute top-[56dvh] lg:top-[60dvh] xl:top-[62dvh] left-0 w-full pointer-events-none">
           <BlurTextReveal
             as="h1"
             html="Connect with WaltX."
