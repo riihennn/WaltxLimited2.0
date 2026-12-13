@@ -16,24 +16,24 @@ gsap.ticker.lagSmoothing(0);
 gsap.ticker.fps(60);
 
 const ORBIT_IMAGES = [
-  "/images/orbit/orbit-09.jpg",
-  "/images/orbit/orbit-08.jpg",
-  "/images/orbit/orbit-07.jpg",
-  "/images/orbit/orbit-06.jpg",
-  "/images/orbit/orbit-05.jpg",
-  "/images/orbit/orbit-04.jpg",
-  "/images/orbit/orbit-03.jpg",
-  "/images/orbit/orbit-02.jpg",
-  "/images/orbit/orbit-01.jpg",
+  "/gallery/gallery-09.webp",
+  "/gallery/gallery-08.webp",
+  "/gallery/gallery-07.webp",
+  "/gallery/gallery-06.webp",
+  "/gallery/gallery-05.webp",
+  "/gallery/gallery-04.webp",
+  "/gallery/gallery-03.webp",
+  "/gallery/gallery-02.webp",
+  "/gallery/gallery-01.webp",
 ];
 
 const GRID_IMAGES = [
-  "/images/orbit/orbit-01.jpg",
-  "/images/orbit/orbit-02.jpg",
-  "/images/orbit/orbit-05.jpg",
-  "/images/orbit/orbit-03.jpg",
-  "/images/orbit/orbit-08.jpg",
-  "/images/orbit/orbit-07.jpg",
+  "/gallery/gallery-01.webp",
+  "/gallery/gallery-02.webp",
+  "/gallery/gallery-05.webp",
+  "/gallery/gallery-03.webp",
+  "/gallery/gallery-08.webp",
+  "/gallery/gallery-07.webp",
 ];
 
 export function DribbleSection() {

@@ -9,6 +9,7 @@ import BlurTextReveal from "@/components/common/BlurTextReveal";
 import WordShiftButton from "@/components/common/WordShiftButton";
 import { useSiteSound } from "@/context/SiteSoundContext";
 import { getCanvasManager } from "@/lib/canvasManager";
+import { createStoneMonolithScene, StoneMonolithController } from "@/lib/stoneMonolith";
 import { useTransitionReady } from "@/lib/transitionEvents";
 import WorkSection, { WorkHandle } from "./WorkSection";
 
@@ -208,6 +209,9 @@ function ServicesShowcase({
   const transitionReady = useTransitionReady();
   const soundEnabledRef = useRef(false);
   const stoneImgRef = useRef<HTMLImageElement>(null);
+  const stoneCanvasRef = useRef<HTMLCanvasElement>(null);
+  const stoneCtrlRef = useRef<StoneMonolithController | null>(null);
+  const stoneStartRef = useRef(0);
   const desktopVidRef = useRef<HTMLVideoElement>(null);
   const mobileVidRef = useRef<HTMLVideoElement>(null);
   const thunderRef = useRef<HTMLAudioElement>(null);
@@ -556,8 +560,11 @@ function ServicesShowcase({
     if (!imgEl) return;
     const sim = simRef.current;
     const frame = sim.imgs[Math.round(idx)];
-    if (frame && frame.complete && imgEl.src !== frame.src) {
-      imgEl.src = frame.src;
+    if (frame && frame.complete && frame.naturalWidth > 0) {
+      if (imgEl.style.display !== "block") imgEl.style.display = "block";
+      if (imgEl.src !== frame.src) imgEl.src = frame.src;
+    } else if (imgEl.style.display !== "none") {
+      imgEl.style.display = "none";
     }
   }, []);
 
@@ -595,32 +602,8 @@ function ServicesShowcase({
     const sim = simRef.current;
     if (sim.preloading || sim.loaded > 0) return;
     sim.preloading = true;
-    const sched =
-      typeof requestIdleCallback !== "undefined"
-        ? requestIdleCallback
-        : (fn: () => void) => setTimeout(fn, 0);
-
-    const loadBatch = (start: number) => {
-      const end = Math.min(start + 20, TOTAL_FRAMES);
-      let doneBatch = 0;
-      const batchSize = end - start;
-      const onFinish = () => {
-        doneBatch++;
-        sim.loaded++;
-        if (sim.loaded === TOTAL_FRAMES) showFrame(0);
-        if (doneBatch === batchSize && end < TOTAL_FRAMES) {
-          sched(() => loadBatch(end));
-        }
-      };
-      for (let i = start; i < end; i++) {
-        const img = new Image();
-        img.decoding = "async";
-        img.src = `/images/stone/frame_${String(i + 1).padStart(4, "0")}.webp`;
-        img.decode().then(onFinish, onFinish);
-        sim.imgs[i] = img;
-      }
-    };
-    loadBatch(0);
+    sim.loaded = TOTAL_FRAMES;
+    showFrame(0);
   }, [showFrame]);
 
   useGSAP(
@@ -628,6 +611,19 @@ function ServicesShowcase({
       if (!transitionReady) return;
       const sim = simRef.current;
       layoutStoneFrame();
+      stoneStartRef.current = performance.now();
+      const stageEl = stickyStageRef.current;
+      if (stoneCanvasRef.current && stageEl && !stoneCtrlRef.current) {
+        try {
+          stoneCtrlRef.current = createStoneMonolithScene(
+            stoneCanvasRef.current,
+            stageEl.clientWidth || window.innerWidth,
+            stageEl.clientHeight || window.innerHeight
+          );
+        } catch {
+          stoneCtrlRef.current = null;
+        }
+      }
       (typeof requestIdleCallback !== "undefined"
         ? requestIdleCallback
         : (fn: () => void) => setTimeout(fn, 200))(() => preloadFrames());
@@ -636,7 +632,16 @@ function ServicesShowcase({
       const els = Object.values(cardMapRef.current).filter(Boolean);
       if (els.length) gsap.set(els, { opacity: 0, x: 0, y: 0 });
 
-      const onResize = () => layoutStoneFrame();
+      const onResize = () => {
+        layoutStoneFrame();
+        const stEl = stickyStageRef.current;
+        if (stEl) {
+          stoneCtrlRef.current?.resize(
+            stEl.clientWidth || window.innerWidth,
+            stEl.clientHeight || window.innerHeight
+          );
+        }
+      };
       window.addEventListener("resize", onResize);
 
       const manager = getCanvasManager();
@@ -732,6 +737,10 @@ function ServicesShowcase({
           if (stoneImgRef.current) {
             stoneImgRef.current.style.opacity = String(gsap.utils.clamp(0, 1, sT / 0.08));
           }
+          if (stoneCanvasRef.current) {
+            stoneCanvasRef.current.style.opacity = String(gsap.utils.clamp(0, 1, sT / 0.08));
+          }
+          stoneCtrlRef.current?.update(sim.scrollT, (performance.now() - stoneStartRef.current) / 1000);
 
           const activeVid =
             window.innerWidth >= 768 ? desktopVidRef.current : mobileVidRef.current;
@@ -815,6 +824,8 @@ function ServicesShowcase({
         manager.unregister(taskId);
         io.disconnect();
         window.removeEventListener("resize", onResize);
+        stoneCtrlRef.current?.dispose();
+        stoneCtrlRef.current = null;
         clearParticles();
         sim.cardsTL?.kill();
         if (stripeTlState.current.tl) {
@@ -865,6 +876,16 @@ function ServicesShowcase({
           alt=""
           aria-hidden={true}
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 block max-[677px]:w-full max-[677px]:h-full md:h-dvh md:w-auto max-w-none object-contain"
+          style={{ opacity: Number(!embedded), display: "none" }}
+          onError={(e) => {
+            e.currentTarget.style.display = "none";
+          }}
+        />
+        <canvas
+          ref={stoneCanvasRef}
+          id="stone-3d-canvas"
+          aria-hidden={true}
+          className="pointer-events-none absolute inset-0 w-full h-full z-2"
           style={{ opacity: Number(!embedded) }}
         />
         <video
