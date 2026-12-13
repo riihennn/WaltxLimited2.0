@@ -648,26 +648,7 @@ export function ServicesOrbitHero() {
       let holdUntil = 0;
       let cd = 0;
 
-      const ensureCtx = () => {
-        if (!aCtx) {
-          const AC =
-            window.AudioContext ||
-            (window as unknown as { webkitAudioContext: typeof AudioContext })
-              .webkitAudioContext;
-          aCtx = new AC();
-          sGain = aCtx.createGain();
-          sGain.gain.value = 0.12;
-          sGain.connect(aCtx.destination);
-          fetch("/services-orbit/spark.mp3")
-            .then((r) => r.arrayBuffer())
-            .then((b) => aCtx!.decodeAudioData(b))
-            .then((buf) => {
-              sBuf = buf;
-              bufLoaded = true;
-            })
-            .catch(() => {});
-        }
-      };
+      const ensureCtx = () => {};
 
       const stopSound = (force = false) => {
         if ((force || performance.now() >= holdUntil) && activeSrc) {
@@ -999,26 +980,7 @@ export function ServicesOrbitHero() {
     let wReady = false;
     let wPlaying = false;
 
-    const initWoosh = () => {
-      if (wCtx) return;
-      const AC =
-        window.AudioContext ||
-        (window as unknown as { webkitAudioContext: typeof AudioContext })
-          .webkitAudioContext;
-      wCtx = new AC();
-      wGain = wCtx.createGain();
-      wGain.gain.value = 0;
-      wGain.connect(wCtx.destination);
-      fetch("/services-orbit/woosh.mp3")
-        .then((r) => r.arrayBuffer())
-        .then((b) => wCtx!.decodeAudioData(b))
-        .then((buf) => {
-          wBuf = buf;
-          wReady = true;
-          if (soundRef.current) startWoosh();
-        })
-        .catch(() => {});
-    };
+    const initWoosh = () => {};
 
     const startWoosh = () => {
       if (soundRef.current && wReady && !wPlaying && wCtx && wGain && wBuf) {

@@ -9,9 +9,7 @@ import { useGSAP } from "@gsap/react";
 import TransitionLink from "@/components/common/TransitionLink";
 import HoverBlur from "@/components/common/HoverBlur";
 import LinePlusBlock from "@/components/common/LinePlusBlock";
-import { useSiteSound } from "@/context/SiteSoundContext";
 import { useContactPopup } from "@/context/ContactPopupContext";
-import { primeRoboticSpeech } from "@/lib/roboticSpeech";
 import { enquiry, menu, social } from "@/data/siteData";
 
 gsap.registerPlugin(useGSAP);
@@ -27,90 +25,6 @@ const ROUTE_LABELS: Record<string, string> = {
 function formatLabel(label: string) {
   const trimmed = label.trim();
   return trimmed.endsWith(".") ? trimmed : `${trimmed}.`;
-}
-
-function SoundOnIcon() {
-  return (
-    <svg
-      width="16"
-      height="14"
-      viewBox="0 0 16 14"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="w-4 h-3.5"
-    >
-      <path
-        d="M13.7223 1.45716C13.5773 1.31116 13.3425 1.31116 13.1975 1.45716C13.0526 1.60326 13.0526 1.84007 13.1975 1.98617C14.5261 3.32546 15.2578 5.10621 15.2578 7.00034C15.2578 8.89447 14.5261 10.6752 13.1975 12.0145C13.0526 12.1606 13.0526 12.3974 13.1975 12.5435C13.27 12.6165 13.365 12.6531 13.4599 12.6531C13.5548 12.6531 13.6498 12.6165 13.7223 12.5435C15.1909 11.0629 15.9998 9.09428 15.9998 7.00034C15.9998 4.90641 15.1909 2.9378 13.7223 1.45716Z"
-        fill="currentColor"
-      />
-      <path
-        d="M12.1651 4.03432C12.0203 3.88832 11.7853 3.88826 11.6404 4.03437C11.4955 4.18042 11.4955 4.41723 11.6404 4.56333C12.2848 5.21289 12.6396 6.07801 12.6396 6.99943C12.6396 7.92084 12.2848 8.78596 11.6404 9.43552C11.4955 9.58162 11.4955 9.81842 11.6404 9.96448C11.7129 10.0375 11.8078 10.0741 11.9028 10.0741C11.9977 10.0741 12.0927 10.0375 12.1651 9.96453C12.9496 9.17367 13.3817 8.12065 13.3817 6.99943C13.3817 5.8782 12.9496 4.82519 12.1651 4.03432Z"
-        fill="currentColor"
-      />
-      <path
-        d="M9.40909 0.0603026C9.20504 -0.0396761 8.96751 -0.0139545 8.78915 0.127196C8.7891 0.127248 8.7891 0.127247 8.7891 0.127247L4.5934 3.45119L4.38994 3.61238V6.99429C4.38994 7.20824 4.21789 7.38169 4.00566 7.38169C3.79344 7.38169 3.62139 7.20824 3.62139 6.99429V3.62231H1.05146C0.471695 3.62231 0 4.09784 0 4.68233V9.3176C0 9.90214 0.471695 10.3777 1.05146 10.3777H3.95735H4.37739L4.59339 10.5488L7.27858 12.676V10.051C7.27858 9.83708 7.45063 9.66364 7.66285 9.66364C7.87508 9.66364 8.04712 9.83708 8.04712 10.051V13.2849L8.78909 13.8727C8.89536 13.9568 9.02259 14 9.15127 14C9.23859 14 9.32658 13.9801 9.40904 13.9397C9.61307 13.8398 9.73984 13.6356 9.73984 13.4069V0.593075C9.73984 0.36442 9.61313 0.16023 9.40909 0.0603026Z"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
-
-function SoundOffIcon() {
-  return (
-    <svg
-      width="16"
-      height="15"
-      viewBox="0 0 16 15"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="w-4 h-3.5"
-    >
-      <g opacity="0.4">
-        <path
-          d="M13.7223 1.45716C13.5773 1.31116 13.3425 1.31116 13.1975 1.45716C13.0526 1.60326 13.0526 1.84007 13.1975 1.98617C14.5261 3.32546 15.2578 5.10621 15.2578 7.00034C15.2578 8.89447 14.5261 10.6752 13.1975 12.0145C13.0526 12.1606 13.0526 12.3974 13.1975 12.5435C13.27 12.6165 13.365 12.6531 13.4599 12.6531C13.5548 12.6531 13.6498 12.6165 13.7223 12.5435C15.1909 11.0629 15.9998 9.09428 15.9998 7.00034C15.9998 4.90641 15.1909 2.9378 13.7223 1.45716Z"
-          fill="currentColor"
-        />
-        <path
-          d="M12.1651 4.03432C12.0203 3.88832 11.7853 3.88826 11.6404 4.03437C11.4955 4.18042 11.4955 4.41723 11.6404 4.56333C12.2848 5.21289 12.6396 6.07801 12.6396 6.99943C12.6396 7.92084 12.2848 8.78596 11.6404 9.43552C11.4955 9.58162 11.4955 9.81842 11.6404 9.96448C11.7129 10.0375 11.8078 10.0741 11.9028 10.0741C11.9977 10.0741 12.0927 10.0375 12.1651 9.96453C12.9496 9.17367 13.3817 8.12065 13.3817 6.99943C13.3817 5.8782 12.9496 4.82519 12.1651 4.03432Z"
-          fill="currentColor"
-        />
-        <path
-          d="M9.40909 0.0603026C9.20504 -0.0396761 8.96751 -0.0139545 8.78915 0.127196C8.7891 0.127248 8.7891 0.127247 8.7891 0.127247L4.5934 3.45119L4.38994 3.61238V6.99429C4.38994 7.20824 4.21789 7.38169 4.00566 7.38169C3.79344 7.38169 3.62139 7.20824 3.62139 6.99429V3.62231H1.05146C0.471695 3.62231 0 4.09784 0 4.68233V9.3176C0 9.90214 0.471695 10.3777 1.05146 10.3777H3.95735H4.37739L4.59339 10.5488L7.27858 12.676V10.051C7.27858 9.83708 7.45063 9.66364 7.66285 9.66364C7.87508 9.66364 8.04712 9.83708 8.04712 10.051V13.2849L8.78909 13.8727C8.89536 13.9568 9.02259 14 9.15127 14C9.23859 14 9.32658 13.9801 9.40904 13.9397C9.61307 13.8398 9.73984 13.6356 9.73984 13.4069V0.593075C9.73984 0.36442 9.61313 0.16023 9.40909 0.0603026Z"
-          fill="currentColor"
-        />
-      </g>
-      <line
-        x1="15"
-        y1="0.707595"
-        x2="1.70711"
-        y2="14.0005"
-        stroke="currentColor"
-        strokeOpacity="0.6"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-function SoundButton() {
-  const { soundEnabled, toggleSound } = useSiteSound();
-  return (
-    <button
-      type="button"
-      id="sound-toggle"
-      onClick={() => {
-        if (!soundEnabled) primeRoboticSpeech();
-        toggleSound();
-      }}
-      title={soundEnabled ? "Mute sound" : "Enable sound"}
-      aria-pressed={soundEnabled}
-      aria-label={soundEnabled ? "Mute sound" : "Enable sound"}
-      className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center bg-[#D9D9D9]/10 transition-all hover:bg-[#D9D9D9]/20 text-white rounded-full z-30 ease-in-out duration-500"
-      suppressHydrationWarning
-    >
-      {soundEnabled ? <SoundOnIcon /> : <SoundOffIcon />}
-    </button>
-  );
 }
 
 function MobileMenuList() {
@@ -576,7 +490,6 @@ export function Header({ data }: { data: { logo: string } }) {
           </TransitionLink>
 
           <div className="flex items-center gap-2">
-            <SoundButton />
             <button
               type="button"
               onClick={() => {

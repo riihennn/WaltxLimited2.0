@@ -138,10 +138,9 @@ export function AboutLion({
     }
 
     // Audio buffers & nodes
-    let audioCtx: AudioContext | null = null;
-    let audioRequested = false;
-    let curtainBuf: AudioBuffer | null = null;
-    let growlBuf: AudioBuffer | null = null;
+    let audioCtx = null as AudioContext | null;
+    const curtainBuf = null as AudioBuffer | null;
+    const growlBuf = null as AudioBuffer | null;
     let curtainSrc: AudioBufferSourceNode | null = null;
     let curtainGain: GainNode | null = null;
     let growlSrc: AudioBufferSourceNode | null = null;
@@ -164,25 +163,7 @@ export function AboutLion({
       return audioCtx;
     };
 
-    const ensureAudio = () => {
-      if (!soundRef.current || audioRequested) return;
-      audioRequested = true;
-      const ctx = getAudioCtx();
-      fetch("/audio/curtain.mp3")
-        .then((r) => r.arrayBuffer())
-        .then((buf) => ctx.decodeAudioData(buf))
-        .then((decoded) => {
-          curtainBuf = decoded;
-        })
-        .catch((err) => console.warn("Failed to load curtain audio", err));
-      fetch("/audio/lion-growl.mp3")
-        .then((r) => r.arrayBuffer())
-        .then((buf) => ctx.decodeAudioData(buf))
-        .then((decoded) => {
-          growlBuf = decoded;
-        })
-        .catch((err) => console.warn("Failed to load lion growl audio", err));
-    };
+    const ensureAudio = () => {};
 
     // Curtain slat physics state
     let slatCanvas: HTMLCanvasElement | null = null;

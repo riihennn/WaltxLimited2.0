@@ -916,15 +916,6 @@ function ServicesShowcase({
             willChange: "opacity",
           }}
         />
-        <audio
-          ref={thunderRef}
-          src="/audio/thunder.mp3"
-          loop
-          preload="auto"
-          onTimeUpdate={(e) => {
-            if (e.currentTarget.currentTime >= 14) e.currentTarget.currentTime = 0;
-          }}
-        />
 
         <div
           className="absolute inset-0 pointer-events-none overflow-hidden z-2 max-md:z-40"

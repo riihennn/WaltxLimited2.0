@@ -165,37 +165,15 @@ export function WorkClient() {
     fadeRafRef.current = requestAnimationFrame(step);
   };
 
-  const syncAmbientAudio = () => {
-    const audio = ambientAudioRef.current;
-    if (!audio) return;
-    if (soundRef.current && !footerVisibleRef.current) {
-      if (audio.paused) {
-        audio.volume = 0;
-        audio.play().catch(() => {});
-      }
-      fadeAmbientTo(0.6, 600);
-    } else {
-      fadeAmbientTo(0, 800, () => {
-        if (!soundRef.current || footerVisibleRef.current) audio.pause();
-      });
-    }
-  };
+  const syncAmbientAudio = () => {};
 
   useEffect(() => {
-    soundRef.current = soundEnabled;
-    syncAmbientAudio();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    soundRef.current = false;
   }, [soundEnabled]);
 
   useEffect(() => {
-    const audio = new Audio("/audio/work-listing.mp3");
-    audio.loop = true;
-    audio.preload = "auto";
-    audio.volume = 0.6;
-    ambientAudioRef.current = audio;
     return () => {
       if (fadeRafRef.current) cancelAnimationFrame(fadeRafRef.current);
-      audio.pause();
       ambientAudioRef.current = null;
     };
   }, []);
@@ -950,38 +928,13 @@ export function WorkClient() {
       let drawC3: { x: number; y: number; t: number }[] = [];
       let flashes: { flash: boolean; x: number; y: number; life: number; maxLife: number }[] = [];
 
-      let audioCtx: AudioContext | null = null;
-      let sparkBuf: AudioBuffer | null = null;
-      let sparkBufReady = false;
-      let audioInitAttempted = false;
-      let activeSparkSrc: AudioBufferSourceNode | null = null;
-      let activeSparkGain: GainNode | null = null;
+      const audioCtx = null as AudioContext | null;
+      const sparkBuf = null as AudioBuffer | null;
+      const sparkBufReady = false;
+      let activeSparkSrc = null as AudioBufferSourceNode | null;
+      let activeSparkGain = null as GainNode | null;
 
-      const initSparkAudio = () => {
-        if (audioCtx || audioInitAttempted) return;
-        audioInitAttempted = true;
-        try {
-          const Ctor =
-            window.AudioContext ||
-            (window as unknown as { webkitAudioContext: typeof AudioContext })
-              .webkitAudioContext;
-          audioCtx = new Ctor();
-          audioCtxRef.current = audioCtx;
-          fetch("/assets/hero-spark.mp3")
-            .then((r) => {
-              if (!r.ok) throw new Error("fetch failed");
-              return r.arrayBuffer();
-            })
-            .then((b) => audioCtx!.decodeAudioData(b))
-            .then((buf) => {
-              sparkBuf = buf;
-              sparkBufReady = true;
-            })
-            .catch((e) => console.warn("spark audio buffer load failed:", e));
-        } catch (e) {
-          console.warn("AudioContext failed:", e);
-        }
-      };
+      const initSparkAudio = () => {};
 
       const stopHoverSpark = (fade = 0.035) => {
         const src = activeSparkSrc;

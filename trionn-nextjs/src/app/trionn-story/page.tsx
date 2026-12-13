@@ -445,11 +445,11 @@ function initSplineCanvas(canvas: HTMLCanvasElement) {
   const sparkedRoles = new Set<string>();
   let flashes: { x: number; y: number; life: number; maxLife: number }[] = [];
 
-  let audioCtx: AudioContext | null = null;
-  let sparkBuf: AudioBuffer | null = null;
-  let gainNode: GainNode | null = null;
-  let bufReady = false;
-  let muted = false;
+  const audioCtx = null as AudioContext | null;
+  const sparkBuf = null as AudioBuffer | null;
+  const gainNode = null as GainNode | null;
+  const bufReady = false;
+  let muted = true;
   let audioInit = false;
   let fallbackAudios: HTMLAudioElement[] | null = null;
   let fallbackIdx = 0;
@@ -466,46 +466,9 @@ function initSplineCanvas(canvas: HTMLCanvasElement) {
     }
   };
 
-  const initAudio = () => {
-    ensureFallback();
-    if (!audioCtx && !audioInit) {
-      audioInit = true;
-      try {
-        const AC =
-          window.AudioContext ||
-          (window as unknown as { webkitAudioContext: typeof AudioContext })
-            .webkitAudioContext;
-        audioCtx = new AC();
-        gainNode = audioCtx.createGain();
-        gainNode.gain.value = 0.9;
-        gainNode.connect(audioCtx.destination);
-        fetch(SPARK_AUDIO_URL)
-          .then((r) => {
-            if (!r.ok) throw new Error("fetch failed");
-            return r.arrayBuffer();
-          })
-          .then((b) => audioCtx!.decodeAudioData(b))
-          .then((buf) => {
-            sparkBuf = buf;
-            bufReady = true;
-          })
-          .catch(() => {});
-      } catch {}
-    }
-  };
+  const initAudio = () => {};
 
-  const playFallback = () => {
-    try {
-      ensureFallback();
-      const a = fallbackAudios![fallbackIdx++ % fallbackAudios!.length];
-      a.pause();
-      a.currentTime = 0;
-      a.volume = 0.9;
-      a.playbackRate = 0.7 + 0.6 * Math.random();
-      a.play().catch(() => {});
-      audioCooldown = 0.05;
-    } catch {}
-  };
+  const playFallback = () => {};
 
   const unlockAudio = () => {
     initAudio();
@@ -1513,7 +1476,6 @@ export default function TrionnStoryPage() {
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0 h-full w-full opacity-100"
       />
-      <audio ref={audioRef} src="/audio/name-story.mp3" loop preload="auto" />
       <canvas
         id="line-canvas"
         ref={lineCanvasRef}
